@@ -3,37 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radar-Cockpit</title>
+    <title>Radar Cockpit</title>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
-    <meta name="theme-color" content="#1a73e8">
+    <meta name="theme-color" content="#0f172a">
     
     <style>
-        body { font-family: sans-serif; background-color: #f4f7f6; padding: 20px; max-width: 500px; margin: auto; }
-        .box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        input { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-        .btn-group { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
-        button { padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: white; font-size: 14px; }
+        :root {
+            /* Branding Farben basierend auf deinem Icon */
+            --brand-light: #29abe2; 
+            --brand-dark: #4f46e5;
+            
+            --bg: #0f172a; /* Tiefes Navy */
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: #334155;
+            
+            /* Akzentfarben */
+            --accent-adsb: #f59e0b;
+            --accent-marine: #14b8a6;
+            --success: #10b981;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text);
+            padding: 20px; 
+            max-width: 450px; 
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 1.6rem; margin-bottom: 5px; color: #ffffff; letter-spacing: -0.5px; }
+        .header p { color: var(--text-dim); font-size: 0.9rem; }
+
+        .card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); 
+            margin-bottom: 20px; 
+            border: 1px solid var(--border);
+        }
+
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            margin: 10px 0; 
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        input:focus { outline: none; border-color: var(--brand-light); }
+
+        .btn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 15px; }
         
-        .btn-fr24 { background: #1a73e8; }
-        .btn-adsb { background: #e67e22; }
-        .btn-marine { background: #2980b9; }
-        .btn-save { background: #27ae60; margin-top: 10px; width: 100%; }
+        button { 
+            padding: 14px; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            color: white; 
+            font-size: 15px;
+            transition: transform 0.1s, filter 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        button:hover { filter: brightness(1.1); }
+
+        /* Spezial-Styling für Flightradar (mit Verlauf aus deinem Icon) */
+        .btn-fr24 { 
+            background: linear-gradient(135deg, var(--brand-light), var(--brand-dark));
+        }
         
-        .btn-fav { background: #f39c12; margin: 5px 0; display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px; color: white; border: none; border-radius: 8px; font-weight: bold;}
-        .btn-del { background: #e74c3c; padding: 5px 10px; font-size: 12px; border-radius: 5px; border: none; color: white; }
-        
-        h2 { color: #333; margin-top: 0; }
-        p { color: #666; font-size: 0.9em; }
+        .btn-adsb { background-color: var(--accent-adsb); }
+        .btn-marine { background-color: var(--accent-marine); }
+        .btn-save { background-color: var(--success); width: 100%; margin-top: 10px; }
+
+        h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 15px; color: #fff; }
+
+        .fav-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #334155;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+        }
+        .fav-btn { 
+            background: none; 
+            border: none; 
+            color: var(--text); 
+            font-weight: 500; 
+            text-align: left; 
+            flex-grow: 1;
+            font-size: 15px;
+        }
+        .btn-del { 
+            background: #7f1d1d; 
+            color: #fecaca; 
+            padding: 6px 12px; 
+            font-size: 12px;
+            border-radius: 8px;
+            margin-left: 10px;
+        }
     </style>
 </head>
 <body>
 
-<div class="box">
-    <h2>✈️ / 🚢 Radar-Cockpit</h2>
+<div class="header">
+    <h1>Radar Cockpit</h1>
+    <p>Luft- und Schiffsverkehr im Blick</p>
+</div>
+
+<div class="card">
     <input type="text" id="cityInput" placeholder="Ort eingeben (z.B. Mallorca)">
     
-    <div class="btn-group">
+    <div class="btn-grid">
         <button class="btn-fr24" onclick="openRadar('fr24')">Flightradar24 (Luft)</button>
         <button class="btn-adsb" onclick="openRadar('adsb')">ADS-B Exchange (Luft)</button>
         <button class="btn-marine" onclick="openRadar('marine')">MarineTraffic (See)</button>
@@ -42,8 +137,8 @@
     <button class="btn-save" onclick="saveFavorite()">Ort als Favorit speichern</button>
 </div>
 
-<div class="box">
-    <h2>⭐ Meine Favoriten</h2>
+<div class="card">
+    <h2>⭐ Favoriten</h2>
     <div id="favList"></div>
 </div>
 
@@ -69,11 +164,9 @@
                     const lat = data[0].lat;
                     const lon = data[0].lon;
                     let url = "";
-                    
                     if (type === 'fr24') url = `https://www.flightradar24.com/${lat},${lon}/11`;
                     else if (type === 'adsb') url = `https://globe.adsbexchange.com/?lat=${lat}&lon=${lon}&zoom=11`;
                     else if (type === 'marine') url = `https://www.marinetraffic.com/en/ais/home/centerx:${lon}/centery:${lat}/zoom:11`;
-                    
                     window.open(url, '_blank');
                 } else {
                     alert("Ort nicht gefunden.");
@@ -98,10 +191,10 @@
         let favs = JSON.parse(localStorage.getItem('radarFavs') || "[]");
         favs.forEach(city => {
             const div = document.createElement('div');
-            div.style = "display: flex; gap: 5px; margin-bottom: 5px;";
+            div.className = "fav-item";
             div.innerHTML = `
-                <button class="btn-fav" onclick="document.getElementById('cityInput').value='${city}';">${city}</button>
-                <button class="btn-del" onclick="deleteFavorite('${city}')">X</button>
+                <button class="fav-btn" onclick="document.getElementById('cityInput').value='${city}';">${city}</button>
+                <button class="btn-del" onclick="deleteFavorite('${city}')">Löschen</button>
             `;
             list.appendChild(div);
         });
