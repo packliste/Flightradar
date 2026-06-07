@@ -6,161 +6,253 @@
     <title>Radar Cockpit Pro</title>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0b0f19">
     
     <style>
         :root {
-            --brand-light: #29abe2; 
-            --brand-dark: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
             
-            --bg: #0f172a; 
-            --card-bg: #1e293b;
-            --text: #f8fafc;
-            --text-dim: #94a3b8;
-            --border: #334155;
-            
-            /* Kategorie-Farben */
-            --accent-air: #38bdf8;
-            --accent-marine: #14b8a6;
-            --accent-train: #ef4444;
-            --accent-weather: #a855f7;
-            --accent-space: #f43f5e;
-            --accent-charge: #eab308;
-            --accent-tide: #06b6d4; /* Ozean-Blau für Gezeiten */
-            --success: #10b981;
+            /* Subtile, harmonische Akzentfarben */
+            --accent-blue: #38bdf8;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-            background-color: var(--bg); 
-            color: var(--text);
-            padding: 15px; 
-            max-width: 480px; 
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding: 20px 15px; 
+            max-width: 460px; 
             margin: auto;
-            line-height: 1.5;
+            line-height: 1.4;
+            min-height: 100vh;
         }
 
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h1 { font-size: 1.6rem; margin-bottom: 5px; color: #ffffff; letter-spacing: -0.5px; }
-        .header p { color: var(--text-dim); font-size: 0.9rem; }
+        /* Header-Bereich */
+        .header { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            margin-top: 10px;
+        }
+        .header h1 { 
+            font-size: 1.8rem; 
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px; 
+        }
+        .header p { 
+            color: var(--text-muted); 
+            font-size: 0.9rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
 
+        /* Karten / Container */
         .card { 
             background: var(--card-bg); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 20px; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); 
-            margin-bottom: 15px; 
-            border: 1px solid var(--border);
+            border-radius: 24px; 
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5); 
+            margin-bottom: 20px; 
+            border: 1px solid var(--card-border);
         }
 
+        /* Suchleiste */
         .search-wrapper {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
-            margin: 10px 0;
+            margin-bottom: 5px;
         }
 
         input { 
             flex-grow: 1;
-            padding: 14px; 
-            background-color: #0f172a;
-            border: 1px solid var(--border);
-            border-radius: 12px; 
-            box-sizing: border-box; 
-            font-size: 16px;
+            padding: 14px 16px; 
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 16px; 
+            font-size: 15px;
             color: white;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
         }
-        input:focus { outline: none; border-color: var(--brand-light); }
+        input:focus { 
+            outline: none; 
+            border-color: var(--accent-blue); 
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+        input::placeholder { color: #475569; }
 
         .btn-gps {
-            background-color: #334155;
+            background: rgba(51, 65, 85, 0.5);
             padding: 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
             cursor: pointer;
             font-size: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.2s;
+            transition: all 0.2s ease;
         }
-        .btn-gps:hover { background-color: #475569; }
+        .btn-gps:hover { 
+            background: rgba(71, 85, 105, 0.8);
+            border-color: rgba(255,255,255,0.2);
+        }
 
+        /* Sektionen im Dashboard */
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 20px 0 10px 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.05);
+            margin-left: 10px;
+        }
+
+        /* Grid für Dashboard-Buttons */
         .btn-grid { 
             display: grid; 
             grid-template-columns: 1fr 1fr; 
-            gap: 10px; 
-            margin-top: 15px; 
+            gap: 12px; 
+        }
+
+        .btn-full {
+            grid-column: span 2;
         }
         
-        button { 
-            padding: 12px 8px; 
-            border: none; 
-            border-radius: 12px; 
+        /* Einheitlicher Button-Style */
+        .dash-btn { 
+            padding: 14px 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+            border-radius: 16px; 
             font-weight: 600; 
             cursor: pointer; 
-            color: white; 
-            font-size: 14px;
+            color: var(--text-main); 
+            font-size: 13.5px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: transform 0.1s, filter 0.2s;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        button:active { transform: scale(0.98); }
-        button:hover { filter: brightness(1.1); }
+        .dash-btn span { font-size: 18px; }
+        .dash-btn:hover { 
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.1);
+        }
+        .dash-btn:active { transform: translateY(0); }
 
-        .btn-fr24 { background: linear-gradient(135deg, #0284c7, #4f46e5); grid-column: span 2; font-size: 15px; padding: 14px; }
-        .btn-adsb { background-color: #f59e0b; }
-        .btn-marine { background-color: var(--accent-marine); }
-        .btn-train { background-color: var(--accent-train); }
-        .btn-weather { background-color: var(--accent-weather); }
-        .btn-space { background-color: var(--accent-space); }
-        .btn-charge { background-color: var(--accent-charge); color: #0f172a; }
-        .btn-tide { background-color: var(--accent-tide); grid-column: span 2; font-size: 15px; padding: 12px; }
-        .btn-save { background-color: var(--success); width: 100%; margin-top: 12px; flex-direction: row; font-size: 15px; padding: 14px;}
+        /* Farbliche Akzente als dezente Glows/Borders beim Hover */
+        .btn-fr24:hover { border-color: var(--accent-blue); box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15); }
+        .btn-adsb:hover { border-color: var(--accent-amber); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15); }
+        .btn-marine:hover { border-color: var(--accent-cyan); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.15); }
+        .btn-train:hover { border-color: var(--danger); box-shadow: 0 4px 20px rgba(239, 68, 68, 0.15); }
+        .btn-weather:hover { border-color: var(--accent-indigo); box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15); }
+        .btn-charge:hover { border-color: var(--accent-amber); box-shadow: 0 4px 20px rgba(234, 179, 8, 0.15); }
+        .btn-hiking:hover { border-color: var(--accent-emerald); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15); }
+        .btn-cycling:hover { border-color: var(--accent-emerald); box-shadow: 0 4px 20px rgba(34, 197, 94, 0.15); }
+        .btn-tide:hover { border-color: var(--accent-cyan); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.15); }
 
-        h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 15px; color: #fff; }
+        /* Funktions-Buttons unten */
+        .btn-save { 
+            background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
+            width: 100%; 
+            margin-top: 18px; 
+            flex-direction: row; 
+            font-size: 14px; 
+            padding: 14px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .btn-save:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
 
+        h2 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: #fff; display: flex; align-items: center; gap: 6px;}
+
+        /* Favoriten Liste */
         .fav-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 10px;
         }
         .fav-item { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            background: #334155;
-            padding: 8px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.4);
+            padding: 6px 6px 6px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            transition: all 0.2s ease;
+        }
+        .fav-item:hover {
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(15, 23, 42, 0.6);
         }
         .fav-btn { 
             background: none; 
             border: none; 
-            color: var(--text); 
+            color: var(--text-main); 
             font-weight: 500; 
             text-align: left; 
             flex-grow: 1;
-            font-size: 14px;
+            font-size: 13px;
             cursor: pointer;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            padding: 4px 0;
         }
         .btn-del { 
-            background: rgba(239, 68, 68, 0.2); 
-            color: #fecaca; 
-            padding: 4px 8px; 
+            background: rgba(239, 68, 68, 0.1); 
+            color: #ef4444; 
+            padding: 6px 10px; 
             font-size: 11px;
-            border-radius: 6px;
-            border: 1px solid rgba(239, 68, 68, 0.4);
+            font-weight: bold;
+            border-radius: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        .btn-del:hover { background: rgba(239, 68, 68, 0.5); }
+        .btn-del:hover { 
+            background: var(--danger); 
+            color: white;
+            border-color: transparent;
+        }
     </style>
 </head>
 <body>
@@ -176,18 +268,28 @@
         <button class="btn-gps" onclick="getGPSLocation()" title="Aktuellen Standort ermitteln">🎯</button>
     </div>
     
+    <div class="section-title">Luftraum</div>
     <div class="btn-grid">
-        <button class="btn-fr24" onclick="openRadar('fr24')">✈️ Flightradar24 (Luft)</button>
-        <button class="btn-adsb" onclick="openRadar('adsb')">🛩️ ADS-B Exchange</button>
-        <button class="btn-marine" onclick="openRadar('marine')">🚢 MarineTraffic (See)</button>
-        <button class="btn-train" onclick="openRadar('train')">🚄 Travic Zugradar</button>
-        <button class="btn-weather" onclick="openRadar('weather')">🌀 Wetter & Wind</button>
-        <button class="btn-space" onclick="openRadar('space')">🛰️ Satelliten & ISS</button>
-        <button class="btn-charge" onclick="openRadar('charge')">⚡ Ladestationen</button>
-        <button class="btn-tide" onclick="openRadar('tide')">🌊 Gezeiten (Hoch- & Tiefwasser)</button>
+        <button class="dash-btn btn-fr24 btn-full" onclick="openRadar('fr24')"><span>✈️</span> Flightradar24 (Global)</button>
+        <button class="dash-btn btn-adsb" onclick="openRadar('adsb')"><span>🛩️</span> ADS-B Exchange</button>
+        <button class="dash-btn btn-weather" onclick="openRadar('weather')"><span>🌀</span> Wetter & Wind</button>
+    </div>
+
+    <div class="section-title">Boden & See</div>
+    <div class="btn-grid">
+        <button class="dash-btn btn-marine" onclick="openRadar('marine')"><span>🚢</span> MarineTraffic</button>
+        <button class="dash-btn btn-train" onclick="openRadar('train')"><span>🚄</span> Travic Zugradar</button>
+    </div>
+
+    <div class="section-title">Freizeit & Energie</div>
+    <div class="btn-grid">
+        <button class="dash-btn btn-hiking" onclick="openRadar('hiking')"><span>🥾</span> Wanderwege Map</button>
+        <button class="dash-btn btn-cycling" onclick="openRadar('cycling')"><span>🚲</span> Fahrradwege Map</button>
+        <button class="dash-btn btn-charge" onclick="openRadar('charge')"><span>⚡</span> Ladestationen</button>
+        <button class="dash-btn btn-tide" onclick="openRadar('tide')"><span>🌊</span> Gezeiten & Tide</button>
     </div>
     
-    <button class="btn-save" onclick="saveFavorite()">⭐ Ort als Favorit speichern</button>
+    <button class="dash-btn btn-save" onclick="saveFavorite()">⭐ Ort als Favorit speichern</button>
 </div>
 
 <div class="card">
@@ -276,12 +378,13 @@
             url = `https://travic.app/?z=12&x=${mercator.x.toFixed(1)}&y=${mercator.y.toFixed(1)}&l=osm_standard&ol=`;
         } else if (type === 'weather') {
             url = `https://www.windy.com/?${lat.toFixed(3)},${lon.toFixed(3)},10`;
-        } else if (type === 'space') {
-            url = `https://zoom.earth/maps/satellite/#view=${lat},${lon},11z`;
         } else if (type === 'charge') {
-            url = `https://www.goingelectric.de/stromtankstellen/karte/#lat=${lat}&lon=${lon}&zoom=14`;
+            url = `https://woladen.autos/?lat=${lat}&lng=${lon}`;
+        } else if (type === 'hiking') {
+            url = `https://hiking.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
+        } else if (type === 'cycling') {
+            url = `https://cycling.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
         } else if (type === 'tide') {
-            // Nutzt Tideschart mit Koordinaten-Fallback für weltweite präzise Gezeitenberechnung
             url = `https://www.tideschart.com/search?q=${encodeURIComponent(query === "📍 Aktueller Standort" ? lat.toFixed(3) + "," + lon.toFixed(3) : query)}`;
         }
         
@@ -312,15 +415,14 @@
             btnFav.className = "fav-btn";
             btnFav.textContent = city;
             
-            // ÄNDERUNG HIER: Trägt den Favoriten jetzt nur noch oben ein, anstatt die Seite direkt zu öffnen
             btnFav.addEventListener('click', () => {
                 document.getElementById('cityInput').value = city;
-                gpsCoords = null; // Setzt GPS-Modus zurück, da ein Textort gewählt wurde
+                gpsCoords = null; 
             });
 
             const btnDel = document.createElement('button');
             btnDel.className = "btn-del";
-            btnDel.textContent = "X";
+            btnDel.textContent = "Löschen";
             btnDel.addEventListener('click', (e) => {
                 e.stopPropagation();
                 deleteFavorite(city);
