@@ -384,9 +384,12 @@
             url = `https://hiking.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
         } else if (type === 'cycling') {
             url = `https://cycling.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
-        } else if (type === 'tide') {
-            url = `https://www.tideschart.com/search?q=${encodeURIComponent(query === "📍 Aktueller Standort" ? lat.toFixed(3) + "," + lon.toFixed(3) : query)}`;
-        }
+     } else if (type === 'tide') {
+    url = query === "📍 Aktueller Standort"
+        ? `https://www.ebbe2flut.de/of/`
+        : `https://www.ebbe2flut.de/of/${encodeURIComponent(query)}/`;
+}
+
         
         if (url) window.open(url, '_blank');
     }
