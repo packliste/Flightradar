@@ -1,6 +1,6 @@
 {
-  "name": "Radar-Cockpit",
-  "short_name": "Flights",
+  "name": "GPS-Cockpit",
+  "short_name": "Locate",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#f4f7f6",
