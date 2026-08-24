@@ -385,10 +385,9 @@
         } else if (type === 'cycling') {
             url = `https://cycling.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
      } else if (type === 'tide') {
-    url = query === "📍 Aktueller Standort"
-        ? `https://www.ebbe2flut.de/of/`
-        : `https://www.ebbe2flut.de/of/${encodeURIComponent(query)}/`;
+    url = `https://www.ebbe2flut.de`;
 }
+
 
         
         if (url) window.open(url, '_blank');
