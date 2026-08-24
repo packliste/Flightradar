@@ -22,6 +22,7 @@
             --accent-emerald: #10b981;
             --accent-amber: #f59e0b;
             --accent-cyan: #06b6d4;
+            --accent-purple: #a855f7;
             --danger: #ef4444;
         }
 
@@ -185,6 +186,7 @@
         .btn-hiking:hover { border-color: var(--accent-emerald); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15); }
         .btn-cycling:hover { border-color: var(--accent-emerald); box-shadow: 0 4px 20px rgba(34, 197, 94, 0.15); }
         .btn-tide:hover { border-color: var(--accent-cyan); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.15); }
+        .btn-stellarium:hover { border-color: var(--accent-purple); box-shadow: 0 4px 20px rgba(168, 85, 247, 0.15); }
 
         /* Funktions-Buttons unten */
         .btn-save { 
@@ -270,7 +272,8 @@
     
     <div class="section-title">Luftraum</div>
     <div class="btn-grid">
-        <button class="dash-btn btn-fr24 btn-full" onclick="openRadar('fr24')"><span>✈️</span> Flightradar24 (Global)</button>
+        <button class="dash-btn btn-fr24" onclick="openRadar('fr24')"><span>✈️</span> Flightradar24</button>
+        <button class="dash-btn btn-stellarium" onclick="openRadar('stellarium')"><span>🌌</span> Stellarium Web</button>
         <button class="dash-btn btn-adsb" onclick="openRadar('adsb')"><span>🛩️</span> ADS-B Exchange</button>
         <button class="dash-btn btn-weather" onclick="openRadar('weather')"><span>🌀</span> Wetter & Wind</button>
     </div>
@@ -302,10 +305,9 @@
 
     window.onload = function() {
         renderFavorites();
-        const lastLocation = localStorage.getItem('lastLocation');
-        if (lastLocation) {
-            document.getElementById('cityInput').value = lastLocation;
-        }
+        
+        // Führt die GPS-Ortung direkt beim Start automatisch aus
+        getGPSLocation();
     };
 
     function toWebMercator(lat, lon) {
@@ -329,8 +331,13 @@
                 document.getElementById('cityInput').value = "📍 Aktueller Standort";
             },
             (error) => {
-                alert("Standort konnte nicht ermittelt werden: " + error.message);
-                document.getElementById('cityInput').value = "";
+                // Bei einem Fehler oder wenn der Zugriff verweigert wird, wird der Speicherort aus dem Cache geladen
+                const lastLocation = localStorage.getItem('lastLocation');
+                if (lastLocation) {
+                    document.getElementById('cityInput').value = lastLocation;
+                } else {
+                    document.getElementById('cityInput').value = "";
+                }
             }
         );
     }
@@ -384,11 +391,11 @@
             url = `https://hiking.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
         } else if (type === 'cycling') {
             url = `https://cycling.waymarkedtrails.org/#?map=14/${lat}/${lon}`;
-     } else if (type === 'tide') {
-    url = `https://www.ebbe2flut.de`;
-}
-
-
+        } else if (type === 'tide') {
+            url = `https://www.ebbe2flut.de`;
+        } else if (type === 'stellarium') {
+            url = `https://stellarium-web.org/?lat=${lat}&lng=${lon}&hl=de-DE`;
+        }
         
         if (url) window.open(url, '_blank');
     }
